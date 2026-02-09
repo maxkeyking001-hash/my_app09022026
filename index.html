@@ -3,49 +3,80 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Autodesk Docs Workflow Guide (AI Studio Embed)</title>
-  <meta name="description" content="Embedded AI Studio app inside a simple static page for GitHub Pages." />
-  <style>
-    html, body { height: 100%; margin: 0; }
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#0b0c10; color:#e6eef7; }
-    header{ padding:12px 16px; background:#11131a; border-bottom:1px solid #1f2330; position:sticky; top:0; z-index:10; display:flex; gap:12px; align-items:center; }
-    header h1{ font-size:16px; margin:0; font-weight:600; }
-    header a{ color:#7cc4ff; text-decoration:none; }
-    .wrap{ height: calc(100% - 57px); }
-    .notice{ padding:12px 16px; background:#11131a; border-bottom:1px solid #1f2330; display:none; }
-    iframe{ width:100%; height:100%; border:0; }
-    .fallback{ padding:24px; }
-    .btn{ display:inline-block; padding:10px 14px; border-radius:8px; background:#1f6feb; color:#fff; text-decoration:none; }
-  </style>
+  <title>Autodesk Docs PDF Workflow Guide</title>
+  <meta name="description" content="สรุปเวิร์กโฟลว์และมาตรฐาน (CDE Setup) สำหรับงานเอกสาร Autodesk Docs – เวอร์ชัน Static บน GitHub Pages" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
-    <h1>Autodesk Docs PDF Workflow Guide</h1>
-    <div style="margin-left:auto"></div>
-    <a href="https://github.com/" target="_blank" rel="noopener">Open on GitHub Pages</a>
+  <header class="site-header">
+    <div class="container">
+      <h1>Autodesk Docs – PDF Workflow Guide</h1>
+      <nav>
+        <a href="#intro">ภาพรวม</a>
+        <a href="#cde-setup">CDE Setup</a>
+        <a href="#roles">บทบาท (Roles)</a>
+        <a href="#features">ฟีเจอร์ที่ใช้</a>
+      </nav>
+    </div>
   </header>
 
-  <div class="notice" id="notice">
-    ถ้าไม่เห็นเนื้อหา ด้านล่าง อาจถูกบล็อกการฝัง (embed) ให้คลิกเปิดลิงก์เต็มแทน
-  </div>
+  <main class="container">
+    <section id="intro" class="card">
+      <h2>ภาพรวมเวิร์กโฟลว์</h2>
+      <p>หน้านี้คือเวอร์ชัน HTML แบบ <strong>Static</strong> สำหรับใช้งานบน GitHub Pages (ฟรี). เนื้อหาถูกแยกเป็นส่วน ๆ ให้แก้ไขได้ง่ายด้วยไฟล์เดียว (<code>index.html</code>). แม็กสามารถคัดลอกเนื้อหาจาก AI Studio แล้ววางแทนที่ตัวอย่างด้านล่างนี้ได้ทันที.</p>
+      <ul>
+        <li>เก็บมาตรฐานเอกสารตาม <strong>ISO 19650</strong></li>
+        <li>กำหนด <em>Naming Convention</em> และสิทธิ์เข้าถึง (Permission Levels)</li>
+        <li>โครงสร้างโฟลเดอร์ (Folder Structure)</li>
+        <li>ขั้นตอน <em>Markup → Review → As-built</em></li>
+      </ul>
+    </section>
 
-  <div class="wrap" id="frameWrap">
-    <iframe id="app" src="https://ai.studio/apps/drive/1khxhpm7SeD9Tqg22ireEmYj7ICD_ITr2?fullscreenApplet=true" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-  </div>
+    <section id="cde-setup" class="card">
+      <h2>วางรากฐานข้อมูล (CDE Setup)</h2>
+      <ol>
+        <li><strong>ตั้งค่า Common Data Environment (CDE)</strong> ให้สอดคล้องมาตรฐาน</li>
+        <li><strong>Naming Convention</strong>: ตัวอย่าง <code>DISC-ORIGINATOR-ZONE-LEVEL-TYPE-ROLE-NUMBER-REV</code></li>
+        <li><strong>Permission</strong>: กำหนดสิทธิ์เป็น <em>Contributor / Reviewer / Viewer</em></li>
+        <li><strong>Folder Structure</strong>: <code>00_Input</code>, <code>10_Working</code>, <code>20_Shared</code>, <code>30_Published</code></li>
+      </ol>
+      <p class="note">👉 แก้ไขข้อความส่วนนี้ให้ตรงกับแนวทางจริงของทีมคุณได้เลย</p>
+    </section>
 
-  <noscript>
-    <div class="fallback">
-      ต้องเปิดใช้ JavaScript เพื่อดูแอปนี้
-      <p><a class="btn" href="https://ai.studio/apps/drive/1khxhpm7SeD9Tqg22ireEmYj7ICD_ITr2?fullscreenApplet=true" target="_blank" rel="noopener">เปิดแอปแบบเต็มหน้าจอ</a></p>
+    <section id="roles" class="card">
+      <h2>บทบาทผู้ใช้งาน (Roles)</h2>
+      <ul>
+        <li><strong>Project Admin</strong> – ตั้งค่า CDE, โครงสร้าง, สิทธิ์</li>
+        <li><strong>Document Controller</strong> – ตรวจสอบเวอร์ชัน ควบคุมการเผยแพร่</li>
+        <li><strong>Discipline Lead</strong> – ทวนสอบแบบและอนุมัติ</li>
+      </ul>
+    </section>
+
+    <section id="features" class="card">
+      <h2>ฟีเจอร์ที่ใช้ในเวิร์กโฟลว์</h2>
+      <ul>
+        <li>Markup &amp; Review</li>
+        <li>Version Control</li>
+        <li>Issue Tracking</li>
+        <li>Publish As-built Drawing</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>ลิงก์ดั้งเดิม (เปิดเต็มหน้าจอ)</h2>
+      <p>
+        ถ้าต้องการดูแอปเวอร์ชัน AI Studio แบบเต็ม:
+      </p>
+      <p>
+        <a class="btn" target="_blank" rel="noopener" href="https://ai.studio/apps/drive/1khxhpm7SeD9Tqg22ireEmYj7ICD_ITr2?fullscreenApplet=true">เปิดแอป AI Studio</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© 2026 – จัดทำโดย Siripong (Max) • โฮสต์ด้วย GitHub Pages</small>
     </div>
-  </noscript>
-
-  <script>
-    // ถ้าฝังไม่ได้ (ส่วนใหญ่เพราะ X-Frame-Options) แสดงปุ่มลิงก์แทน
-    window.addEventListener('message', () => {}, {once:true});
-    const timer = setTimeout(() => {
-      document.getElementById('notice').style.display = 'block';
-    }, 2500);
-  </script>
+  </footer>
 </body>
 </html>
